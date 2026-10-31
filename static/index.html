@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Agentic RAG — AI Assistant</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">🤖</div>
+          <div class="brand-text">
+            <h2>Agentic RAG</h2>
+            <span class="badge-tag">Enterprise v2.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">SYSTEM STATUS</label>
+        <div class="status-card" id="statusCard">
+          <span class="status-dot online" id="statusDot"></span>
+          <span class="status-text" id="statusText">Checking Backend...</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">SESSION MEMORY</label>
+        <div class="session-box">
+          <span class="session-id" id="sessionIdDisplay">Loading...</span>
+          <button class="btn-icon" id="copySessionBtn" title="Copy Thread ID">📋</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">KNOWLEDGE INGESTION</label>
+        <div class="ingest-box">
+          <input type="text" id="ingestPath" value="DATA/true_data" placeholder="Folder path...">
+          <label class="checkbox-label">
+            <input type="checkbox" id="wipeCollection">
+            <span>Wipe collection first</span>
+          </label>
+          <button class="btn btn-secondary" id="runIngestBtn">
+            <span class="btn-text">📥 Index Documents</span>
+            <span class="spinner hidden" id="ingestSpinner"></span>
+          </button>
+          <div class="ingest-msg hidden" id="ingestMsg"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">AGENT ARCHITECTURE</label>
+        <button class="btn btn-outline" id="viewGraphBtn">🗺️ View Graph Schema</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-danger" id="clearChatBtn">🗑️ Clear History & Memory</button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <header class="chat-header">
+        <div class="header-info">
+          <h1>Enterprise Documentation Assistant</h1>
+          <p class="subtitle">LangGraph State Machine • Qdrant Vector DB • FlashRank Reranker • NeMo Guardrails • Groq Llama 3.3</p>
+        </div>
+      </header>
+
+      <!-- Message History Container -->
+      <div class="messages-container" id="messagesContainer">
+        <!-- Welcome banner -->
+        <div class="welcome-card" id="welcomeCard">
+          <div class="welcome-icon">⚡</div>
+          <h3>Welcome to Enterprise Agentic RAG</h3>
+          <p>Ask technical questions about your enterprise architecture, Kubernetes jobs, autoscaling, and systems documentation. The agent plans intent, searches vector documents, reranks semantically, and provides grounded source citations.</p>
+          
+          <div class="suggestion-chips">
+            <span class="chip" data-query="How do Kubernetes CronJobs work and what concurrency policies are available?">How do Kubernetes CronJobs work?</span>
+            <span class="chip" data-query="How do you monitor job status and pod failures?">Monitoring Kubernetes Jobs</span>
+            <span class="chip" data-query="What is parallel work queue processing in Kubernetes?">Parallel Work Queues</span>
+            <span class="chip" data-query="What are the core master and worker components of Kubernetes?">Kubernetes Architecture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chat-input-area">
+        <form class="chat-form" id="chatForm">
+          <div class="input-wrapper">
+            <textarea 
+              id="userInput" 
+              placeholder="Ask a technical or architectural question... (Press Enter to send, Shift+Enter for newline)"
+              rows="1"
+            ></textarea>
+            <button type="submit" class="btn-send" id="sendBtn" title="Send query">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal for Graph Mermaid Diagram -->
+  <div class="modal hidden" id="graphModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Agent Workflow Architecture (LangGraph)</h3>
+        <button class="btn-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre class="mermaid-code" id="mermaidCode">Loading...</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
+

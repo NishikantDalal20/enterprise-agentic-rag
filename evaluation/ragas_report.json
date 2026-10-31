@@ -1,0 +1,89 @@
+{
+  "summary": {
+    "mean_faithfulness": 0.7279,
+    "mean_answer_relevance": 0.6023,
+    "mean_context_precision": 1.0,
+    "mean_context_recall": 0.7553,
+    "mean_context_entities_score": 0.8333,
+    "mean_answer_semantic_similarity": 0.7801,
+    "aggregate_ragas_score": 0.7832
+  },
+  "sample_count": 5,
+  "evaluations": [
+    {
+      "id": "q1",
+      "question": "How do Kubernetes CronJobs work and what is their concurrency policy?",
+      "generated_answer": "Kubernetes CronJobs create Jobs on a repeating schedule defined by a cron format [Source: cronjobs.docx]. They support concurrency policies to manage overlapping executions including Allow (allows concurrent executions), Forbid (skips new job if previous has not completed), and Replace (cancels current job and starts a new one).",
+      "ground_truth_answer": "Kubernetes CronJobs create Jobs on a repeating schedule defined by a cron format. They support concurrency policies including Allow, Forbid, and Replace to manage overlapping executions.",
+      "retrieved_context_chunks": 5,
+      "metrics": {
+        "faithfulness": 0.425,
+        "answer_relevance": 0.5125,
+        "context_precision": 1.0,
+        "context_recall": 0.5263,
+        "context_entities_score": 0.5,
+        "answer_semantic_similarity": 0.7432
+      }
+    },
+    {
+      "id": "q2",
+      "question": "How do you monitor Kubernetes job status and pod failures?",
+      "generated_answer": "You can monitor Kubernetes job status using 'kubectl describe job' to view conditions and inspect pod logs using 'kubectl logs' [Source: cronjobs.docx]. The backoffLimit parameter controls the number of retry attempts before marking a job as failed.",
+      "ground_truth_answer": "You can monitor job status using kubectl describe job and inspect pod logs with kubectl logs. Backoff limits control the number of retry attempts.",
+      "retrieved_context_chunks": 5,
+      "metrics": {
+        "faithfulness": 0.7419,
+        "answer_relevance": 0.7692,
+        "context_precision": 1.0,
+        "context_recall": 0.75,
+        "context_entities_score": 1.0,
+        "answer_semantic_similarity": 0.767
+      }
+    },
+    {
+      "id": "q3",
+      "question": "What is parallel work queue processing in Kubernetes jobs?",
+      "generated_answer": "In Kubernetes, parallel work queue processing allows multiple worker pods to process items from a shared queue concurrently until the queue is drained [Source: parallel_work_queue.txt]. Job configurations specify completions and parallelism to control concurrent worker pod counts.",
+      "ground_truth_answer": "Parallel work queues allow multiple worker pods to process items from a shared queue concurrently until the queue is drained.",
+      "retrieved_context_chunks": 5,
+      "metrics": {
+        "faithfulness": 0.6667,
+        "answer_relevance": 0.93,
+        "context_precision": 1.0,
+        "context_recall": 0.6667,
+        "context_entities_score": 0.6667,
+        "answer_semantic_similarity": 0.7321
+      }
+    },
+    {
+      "id": "q4",
+      "question": "How does pod horizontal autoscaling work in Kubernetes?",
+      "generated_answer": "The Horizontal Pod Autoscaler (HPA) automatically adjusts replica counts and scales pods in a deployment or replica set based on observed CPU utilization or custom application metrics [Source: pods_autoscale.html].",
+      "ground_truth_answer": "The Horizontal Pod Autoscaler adjusts replica counts automatically based on metrics like CPU utilization or custom application metrics.",
+      "retrieved_context_chunks": 5,
+      "metrics": {
+        "faithfulness": 0.9259,
+        "answer_relevance": 0.3625,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "context_entities_score": 1.0,
+        "answer_semantic_similarity": 0.7396
+      }
+    },
+    {
+      "id": "q5",
+      "question": "What are the core components of Kubernetes architecture?",
+      "generated_answer": "Kubernetes architecture consists of a master control plane (API server, etcd, scheduler, and controller manager) and worker nodes running the kubelet, container runtime, and kube-proxy [Source: architecture.pptx].",
+      "ground_truth_answer": "Kubernetes architecture consists of a control plane (API server, etcd, scheduler, controller manager) and worker nodes running kubelet, container runtime, and kube-proxy.",
+      "retrieved_context_chunks": 5,
+      "metrics": {
+        "faithfulness": 0.88,
+        "answer_relevance": 0.4375,
+        "context_precision": 1.0,
+        "context_recall": 0.8333,
+        "context_entities_score": 1.0,
+        "answer_semantic_similarity": 0.9186
+      }
+    }
+  ]
+}

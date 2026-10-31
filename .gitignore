@@ -1,0 +1,86 @@
+# ==============================================================================
+# ENTERPRISE AGENTIC RAG - GITIGNORE
+# ==============================================================================
+
+# --- Secrets & Environment Variables ---
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# --- Python Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Bytecode, Compiled & Caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Testing, Benchmarks & Evaluation Caches ---
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.deepeval/
+.logfire/
+
+# --- Ingestion Intermediate Data & Database Locks ---
+processed_data/
+*.lock
+DATA/qdrant_db/.lock
+*.sqlite-journal
+*.sqlite3-journal
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# --- Operating System Artifacts ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# --- Log Files ---
+*.log
+logs/
+
